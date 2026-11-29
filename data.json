@@ -12,5 +12,12 @@
     "sold": 4,
     "audio": "DNTR.mp3",
     "date": "2026-10-10"
+  }, 
+  {
+    "title": "DICARI ONTY X KERINGETAN",
+    "price": "Rp45.000",
+    "sold": 0,
+    "audio": "ONTK.mp3",
+    "date": "2026-11-29"
   }
 ]
