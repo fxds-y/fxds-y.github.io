@@ -11,6 +11,9 @@
       --accent-play: #00c6ff;
       --accent-progress: #ffffff;
       --accent-glow: rgba(0, 198, 255, 0.22);
+      --glass-dark: rgba(18, 18, 22, 0.78);
+      --card-bg: rgba(24, 26, 32, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.16);
     }
 
     /* RESET & DASAR */
@@ -24,25 +27,23 @@
     body {
       background: #121212 url('BG.webp') no-repeat center center fixed;
       background-size: cover;
-      color: white;
+      color: #ffffff;
       min-height: 100vh;
-      transition: background-image 0.3s ease-in-out;
     }
 
-    /* HEADER - TEMA GLASSMORPHISM */
+    /* HEADER */
     header {
       padding: 12px 20px;
-      background: rgba(18, 18, 18, 0.72);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: var(--glass-dark);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 1000;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
     .header-content {
@@ -71,13 +72,13 @@
 
     .header-text h1 {
       font-size: 18px;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .header-text p {
       opacity: 0.85;
       font-size: 11px;
-      color: #bbb;
+      color: #bbbbbb;
     }
 
     /* KONTROL KANAN: SORT BY & SEARCH */
@@ -87,30 +88,29 @@
       gap: 8px;
     }
 
-    /* TOMBOL SORT BY */
     .sort-select {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
       padding: 6px 10px;
-      color: white;
+      color: #ffffff;
       font-size: 12px;
       outline: none;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .sort-select:focus, .sort-select:hover {
+    .sort-select:focus,
+    .sort-select:hover {
       background: rgba(255, 255, 255, 0.18);
       border-color: rgba(255, 255, 255, 0.4);
     }
 
     .sort-select option {
       background: #181818;
-      color: white;
+      color: #ffffff;
     }
 
-    /* SEARCH INPUT DI HEADER */
     .search-box {
       position: relative;
       display: flex;
@@ -122,29 +122,28 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
       padding: 6px 12px 6px 30px;
-      color: white;
+      color: #ffffff;
       font-size: 13px;
       outline: none;
       width: 120px;
-      transition: all 0.3s ease;
+      transition: width 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .search-box input:focus {
       width: 150px;
       background: rgba(255, 255, 255, 0.18);
       border-color: rgba(255, 255, 255, 0.4);
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
     }
 
     .search-box input::placeholder {
-      color: #bbb;
+      color: #bbbbbb;
     }
 
     .search-icon {
       position: absolute;
       left: 10px;
       font-size: 12px;
-      color: #bbb;
+      color: #bbbbbb;
       pointer-events: none;
     }
 
@@ -163,14 +162,12 @@
     .dashboard-card {
       max-width: 330px;
       margin: 20px auto;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(22, 24, 30, 0.78);
       padding: 22px 24px;
       border-radius: 28px;
       text-align: center;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-subtle);
     }
 
     .dashboard-card h2 {
@@ -180,12 +177,11 @@
 
     .dashboard-card p {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       line-height: 1.45;
       margin-bottom: 20px;
     }
 
-    /* TOMBOL DASHBOARD */
     .dash-btn {
       display: block;
       width: 100%;
@@ -195,12 +191,11 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       font-size: 14.5px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       margin-bottom: 12px;
-      transition: all 0.2s ease-in-out;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
       text-decoration: none;
-      backdrop-filter: blur(10px);
     }
 
     .dash-btn:hover {
@@ -209,7 +204,36 @@
       transform: translateY(-2px);
     }
 
-    /* CONTAINER PRODUK (PORTRAIT PLAYER STYLE) */
+    .dash-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin: 15px 0;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .stat-label:first-child {
+      margin-bottom: 5px;
+    }
+
+    .info-title {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--accent-play);
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    /* CONTAINER PRODUK */
     .container {
       width: 86%;
       max-width: 350px;
@@ -219,23 +243,32 @@
       gap: 20px;
     }
 
-    /* CARD PRODUK (TRANSPARAN BLUR ALA PLAYER IPHONE) */
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      display: none;
+    }
+
+    /* CARD PRODUK */
     .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(24px) saturate(155%);
-      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 26px;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
       padding-bottom: 6px;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: rgba(255, 255, 255, 0.32);
-      box-shadow: 0 16px 40px var(--accent-glow);
+      box-shadow: 0 12px 30px var(--accent-glow);
     }
 
     .card img {
@@ -247,7 +280,7 @@
       border-radius: 30px;
     }
 
-    /* PROGRESS BAR AUDIO ALA PLAYER IPHONE */
+    /* PROGRESS BAR AUDIO */
     .progress-box {
       padding: 6px 18px 2px;
     }
@@ -266,7 +299,6 @@
       height: 100%;
       background: var(--accent-progress);
       border-radius: 999px;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
     }
 
     .time {
@@ -275,7 +307,7 @@
       margin-top: 6px;
       font-size: 11px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.68);
     }
 
     .info {
@@ -298,7 +330,7 @@
     }
 
     .stats {
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.7);
       font-size: 12px;
       margin-bottom: 12px;
     }
@@ -316,24 +348,22 @@
       border-radius: 12px;
       cursor: pointer;
       font-size: 12.5px;
-      font-weight: bold;
-      transition: all 0.2s ease;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
     .play {
-      background: rgba(0, 198, 255, 0.24);
-      border: 1px solid rgba(0, 198, 255, 0.5);
+      background: rgba(0, 198, 255, 0.28);
+      border: 1px solid rgba(0, 198, 255, 0.55);
       color: #ffffff;
       width: 49%;
-      backdrop-filter: blur(8px);
     }
 
     .buy {
-      background: rgba(0, 114, 255, 0.35);
-      border: 1px solid rgba(56, 154, 255, 0.65);
+      background: rgba(0, 114, 255, 0.42);
+      border: 1px solid rgba(56, 154, 255, 0.7);
       color: #ffffff;
       width: 49%;
-      backdrop-filter: blur(8px);
     }
 
     button:hover {
@@ -349,25 +379,25 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 500px;
-      background: rgba(18, 18, 18, 0.75);
-      backdrop-filter: blur(20px) saturate(145%);
-      -webkit-backdrop-filter: blur(20px) saturate(145%);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 18, 22, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
       border-radius: 25px 25px 0 0;
       display: flex;
       justify-content: space-around;
       align-items: center;
       padding: 10px 0;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.4);
       z-index: 2000;
     }
 
     .menu button {
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.52);
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       padding: 6px 16px;
       transition: color 0.2s;
@@ -378,21 +408,19 @@
       text-shadow: 0 0 12px rgba(0, 198, 255, 0.65);
     }
 
-    /* STYLING POP-UP TOAST NOTIFIKASI SEAMLESS */
+    /* POP-UP TOAST NOTIFIKASI */
     #toastNotification {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0.9);
-      background: rgba(24, 24, 28, 0.78);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      background: rgba(24, 26, 32, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       padding: 22px 30px;
       border-radius: 22px;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 700;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
       z-index: 9999;
       display: flex;
@@ -402,7 +430,7 @@
       gap: 12px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.2s ease-out;
     }
 
     #toastNotification.show {
@@ -443,16 +471,15 @@
           <p id="brandTag">FLM versi ZIP Jalur VIP</p>
         </div>
       </div>
-      
-      <!-- KONTROL KANAN: SORT BY & SEARCH -->
+
       <div class="header-right">
-        <select id="sortSelect" class="sort-select">
+        <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
           <option value="terlaris">🔥 Terlaris</option>
           <option value="terbaru">✨ Terbaru</option>
         </select>
         <div class="search-box">
           <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" placeholder="Cari FLM...">
+          <input type="text" id="searchInput" placeholder="Cari FLM..." aria-label="Cari FLM">
         </div>
       </div>
     </div>
@@ -460,26 +487,24 @@
 
   <!-- HALAMAN DASHBOARD -->
   <div id="dashboard" class="page active">
-    <!-- KOTAK UTAMA -->
     <div class="dashboard-card">
       <h2>Klik (🛍 Produk) Di Kanan Bawah</h2>
       <p>kalo FLM ga ada di daftar produk, silakan hubungi via WhatsApp.</p>
-      
+
       <button class="dash-btn" id="btnChannel">💬 Saluranku</button>
       <button class="dash-btn" id="btnWA">💬 WhatsApp</button>
-      
-      <hr style="border:0.5px solid rgba(255,255,255,0.15); margin: 15px 0;">
-      
+
+      <hr class="dash-divider">
+
       <div>
-        <h3 id="totalProduk" style="font-size:16px; margin-bottom: 5px; color: #ffffff;">⭐ Total Produk : 0</h3>
-        <h3 id="totalTerjual" style="font-size:16px; color: #ffffff;">🔥 Terjual : 0</h3>
+        <h3 id="totalProduk" class="stat-label">⭐ Total Produk : 0</h3>
+        <h3 id="totalTerjual" class="stat-label">🔥 Terjual : 0</h3>
       </div>
     </div>
 
-    <!-- KOTAK INFORMASI PENTING -->
     <div class="dashboard-card">
-      <h2 style="font-size: 16px; margin-bottom: 10px; color: var(--accent-play);">📌 Informasi Penting</h2>
-      <p style="font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.5; margin-bottom: 0; text-align: left;">
+      <h2 class="info-title">📌 Informasi Penting</h2>
+      <p class="info-text">
         Page ini untuk kalian yang ingin mendapatkan FLM versi ZIP dengan full sample yang sudah terpasang.<br><br>
         Juga untuk mengapresiasi saya untuk membuat FLM yang lebih baik kedepanya, Thank u buat buyer terhormat :)
       </p>
@@ -489,6 +514,9 @@
   <!-- HALAMAN PRODUK -->
   <div id="produk" class="page">
     <div class="container" id="produkContainer"></div>
+    <div class="container">
+      <div id="emptyState" class="empty-state">FLM yang kamu cari tidak ditemukan.</div>
+    </div>
   </div>
 
   <!-- MENU NAVIGASI BAWAH -->
@@ -498,7 +526,6 @@
   </div>
 
   <script>
-    // --- PENGATURAN TOKO ---
     const config = {
       brand: "Ikky Rmx",
       tag: "FLM versi ZIP Jalur VIP",
@@ -514,181 +541,194 @@
 
     let produkList = [];
     const container = document.getElementById("produkContainer");
+    const emptyState = document.getElementById("emptyState");
+    const sortSelect = document.getElementById("sortSelect");
+    const searchInput = document.getElementById("searchInput");
+    const toast = document.getElementById("toastNotification");
 
     // Ambil data dari file data.json
-    fetch('data.json')
-      .then(response => response.json())
-      .then(data => {
-        produkList = data;
+    fetch("data.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Gagal memuat data.json");
+        return response.json();
+      })
+      .then((data) => {
+        produkList = Array.isArray(data) ? data : [];
         initStore();
       })
-      .catch(error => console.error('Gagal memuat data produk:', error));
+      .catch((error) => console.error("Gagal memuat data produk:", error));
 
     function initStore() {
-      let totalTerjualCount = 0;
-      produkList.forEach(item => totalTerjualCount += item.sold);
+      const totalTerjualCount = produkList.reduce((sum, item) => sum + (Number(item.sold) || 0), 0);
+      document.getElementById("totalProduk").textContent = `⭐ Total Produk : ${produkList.length}`;
+      document.getElementById("totalTerjual").textContent = `🔥 Terjual : ${totalTerjualCount}`;
 
-      document.getElementById("totalProduk").textContent = "⭐ Total Produk : " + produkList.length;
-      document.getElementById("totalTerjual").textContent = "🔥 Terjual : " + totalTerjualCount;
-
-      let currentSortedList = getSortedList("terlaris");
-      renderProduk(currentSortedList);
+      renderProduk(getSortedList(sortSelect.value));
     }
 
-    // Fungsi untuk memunculkan Pop-Up Notifikasi Seamless (Jeda 0.5 detik)
-    function showWhatsAppPopup(url) {
-      const toast = document.getElementById("toastNotification");
-      toast.classList.add("show");
+    function pauseAllAudio(exceptAudio = null) {
+      container.querySelectorAll("audio").forEach((audioEl) => {
+        if (audioEl !== exceptAudio) {
+          audioEl.pause();
+          const btn = audioEl.closest(".card")?.querySelector(".play");
+          if (btn) btn.textContent = "▶ Play";
+        }
+      });
+    }
 
+    function showWhatsAppPopup(url) {
+      toast.classList.add("show");
       setTimeout(() => {
         toast.classList.remove("show");
         window.open(url, "_blank");
       }, 500);
     }
 
-    // Fungsi untuk merender produk ke dalam HTML
-    function renderProduk(list) {
-      container.innerHTML = "";
-      
-      list.forEach((item) => {
-        const title = item.title;
-        const price = item.price;
-        const sold = item.sold;
-        const audioFile = item.audio;
+    const formatTime = (seconds) => {
+      if (!isFinite(seconds) || seconds < 0) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    };
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.setAttribute("data-title", title.toLowerCase());
-        card.innerHTML = `
-          <img src="LOGO.webp" alt="Cover">
-          <div class="progress-box">
-            <div class="progress-bar"><div class="progress"></div></div>
-            <div class="time"><span class="current">0:00</span><span class="duration">0:00</span></div>
+    function createProductCard(item) {
+      const title = item.title || "Untitled FLM";
+      const price = item.price || "-";
+      const sold = Number(item.sold) || 0;
+      const audioFile = item.audio || "";
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.title = title.toLowerCase();
+
+      card.innerHTML = `
+        <img src="LOGO.webp" alt="Cover" loading="lazy">
+        <div class="progress-box">
+          <div class="progress-bar"><div class="progress"></div></div>
+          <div class="time"><span class="current">0:00</span><span class="duration">0:00</span></div>
+        </div>
+        <div class="info">
+          <h2 class="product-title"></h2>
+          <div class="price"></div>
+          <div class="stats"></div>
+          <div class="btn-group">
+            <button class="play">▶ Play</button>
+            <button class="buy">🛒 Beli</button>
           </div>
-          <div class="info">
-            <h2>${title}</h2>
-            <div class="price">${price}</div>
-            <div class="stats">Terjual ${sold}</div>
-            <div class="btn-group">
-              <button class="play">▶ Play</button>
-              <button class="buy">🛒 Beli</button>
-            </div>
-            <audio src="${audioFile}" preload="metadata"></audio>
-          </div>
-        `;
+          <audio preload="metadata"></audio>
+        </div>
+      `;
 
-        // Event Tombol Beli dengan Pop-Up Seamless
-        card.querySelector(".buy").onclick = () => {
-          const msg = `Halo Bang ${config.brand},\nGw Mau Beli Flm ini :\n\n*JUDUL:* ${title}\n*HARGA:* ${price}`;
-          const waUrl = `https://wa.me/${config.waNumber}?text=${encodeURIComponent(msg)}`;
-          showWhatsAppPopup(waUrl);
-        };
+      card.querySelector(".product-title").textContent = title;
+      card.querySelector(".price").textContent = price;
+      card.querySelector(".stats").textContent = `Terjual ${sold}`;
 
-        // Event Player Audio
-        const audio = card.querySelector("audio");
-        const playBtn = card.querySelector(".play");
-        const progressBar = card.querySelector(".progress");
-        const progressContainer = card.querySelector(".progress-bar");
-        const currentTimeEl = card.querySelector(".current");
-        const durationTimeEl = card.querySelector(".duration");
+      const audio = card.querySelector("audio");
+      audio.src = audioFile;
 
-        const formatTime = (s) => isNaN(s) ? "0:00" : Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+      const playBtn = card.querySelector(".play");
+      const buyBtn = card.querySelector(".buy");
+      const progressBar = card.querySelector(".progress");
+      const progressContainer = card.querySelector(".progress-bar");
+      const currentTimeEl = card.querySelector(".current");
+      const durationTimeEl = card.querySelector(".duration");
 
-        playBtn.onclick = () => {
-          if (!audio.paused) {
-            audio.pause();
-            playBtn.textContent = "▶ Play";
-          } else {
-            document.querySelectorAll("audio").forEach(a => {
-              a.pause();
-              const btn = a.closest(".card").querySelector(".play");
-              if (btn) btn.textContent = "▶ Play";
-            });
-            audio.play();
-            playBtn.textContent = "⏸ Pause";
-          }
-        };
+      buyBtn.onclick = () => {
+        const msg = `Halo Bang ${config.brand},\nGw Mau Beli Flm ini :\n\n*JUDUL:* ${title}\n*HARGA:* ${price}`;
+        const waUrl = `https://wa.me/${config.waNumber}?text=${encodeURIComponent(msg)}`;
+        showWhatsAppPopup(waUrl);
+      };
 
-        audio.addEventListener("loadedmetadata", () => {
-          durationTimeEl.textContent = formatTime(audio.duration);
-        });
-
-        audio.addEventListener("timeupdate", () => {
-          if (audio.duration) {
-            progressBar.style.width = (audio.currentTime / audio.duration * 100) + "%";
-            currentTimeEl.textContent = formatTime(audio.currentTime);
-          }
-        });
-
-        progressContainer.addEventListener("click", (e) => {
-          const rect = progressContainer.getBoundingClientRect();
-          audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
-        });
-
-        audio.addEventListener("ended", () => {
+      playBtn.onclick = () => {
+        if (!audio.paused) {
+          audio.pause();
           playBtn.textContent = "▶ Play";
-          progressBar.style.width = "0%";
-          currentTimeEl.textContent = "0:00";
-        });
+        } else {
+          pauseAllAudio(audio);
+          audio.play().catch(() => {});
+          playBtn.textContent = "⏸ Pause";
+        }
+      };
 
-        container.appendChild(card);
+      audio.addEventListener("loadedmetadata", () => {
+        durationTimeEl.textContent = formatTime(audio.duration);
       });
+
+      audio.addEventListener("timeupdate", () => {
+        if (audio.duration) {
+          progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+          currentTimeEl.textContent = formatTime(audio.currentTime);
+        }
+      });
+
+      progressContainer.addEventListener("click", (e) => {
+        if (!audio.duration) return;
+        const rect = progressContainer.getBoundingClientRect();
+        const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      audio.addEventListener("ended", () => {
+        playBtn.textContent = "▶ Play";
+        progressBar.style.width = "0%";
+        currentTimeEl.textContent = "0:00";
+      });
+
+      return card;
     }
 
-    // Fungsi Sorting Data
+    function renderProduk(list) {
+      pauseAllAudio();
+      container.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+      list.forEach((item) => fragment.appendChild(createProductCard(item)));
+      container.appendChild(fragment);
+    }
+
     function getSortedList(criteria) {
       const sorted = [...produkList];
       if (criteria === "terlaris") {
-        sorted.sort((a, b) => b.sold - a.sold);
+        sorted.sort((a, b) => (Number(b.sold) || 0) - (Number(a.sold) || 0));
       } else if (criteria === "terbaru") {
         sorted.sort((a, b) => new Date(b.date) - new Date(a.date));
       }
       return sorted;
     }
 
-    // Event Listener untuk Dropdown Sort By
-    const sortSelect = document.getElementById("sortSelect");
     sortSelect.addEventListener("change", (e) => {
-      const currentSortedList = getSortedList(e.target.value);
-      renderProduk(currentSortedList);
-      applySearchFilter();
+      renderProduk(getSortedList(e.target.value));
+      applySearchFilter(false);
     });
 
-    // LOGIKA PENCARIAN (SEARCH)
-    const searchInput = document.getElementById("searchInput");
-    function applySearchFilter() {
-      const filter = searchInput.value.toLowerCase();
-      if (filter.length > 0 && !document.getElementById("produk").classList.contains("active")) {
+    function applySearchFilter(autoSwitchPage = true) {
+      const filter = searchInput.value.trim().toLowerCase();
+      const produkPage = document.getElementById("produk");
+
+      if (autoSwitchPage && filter.length > 0 && !produkPage.classList.contains("active")) {
         showPage("produk");
       }
 
-      const cards = container.getElementsByClassName("card");
-      Array.from(cards).forEach((card) => {
-        const title = card.getAttribute("data-title");
-        if (title.includes(filter)) {
-          card.style.display = "block";
-        } else {
-          card.style.display = "none";
-        }
+      let visibleCount = 0;
+      const cards = container.querySelectorAll(".card");
+      cards.forEach((card) => {
+        const isMatch = card.dataset.title.includes(filter);
+        card.style.display = isMatch ? "block" : "none";
+        if (isMatch) visibleCount++;
       });
+
+      emptyState.style.display = (cards.length > 0 && visibleCount === 0) ? "block" : "none";
     }
 
-    searchInput.addEventListener("input", applySearchFilter);
+    searchInput.addEventListener("input", () => applySearchFilter(true));
 
-    // Navigasi Halaman + Ganti Background
     const showPage = (id) => {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      if (id !== "produk") pauseAllAudio();
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       document.getElementById(id).classList.add("active");
 
-      document.querySelectorAll(".menu button").forEach(b => b.classList.remove("nav-active"));
-
-      if (id === "dashboard") {
-        document.getElementById("navDashboard").classList.add("nav-active");
-        document.body.style.backgroundImage = "url('BG.webp')";
-      } else {
-        document.getElementById("navProduk").classList.add("nav-active");
-        document.body.style.backgroundImage = "url('BG.webp')";
-      }
+      document.querySelectorAll(".menu button").forEach((b) => b.classList.remove("nav-active"));
+      document.getElementById(id === "dashboard" ? "navDashboard" : "navProduk").classList.add("nav-active");
     };
 
     document.getElementById("navDashboard").onclick = () => showPage("dashboard");
