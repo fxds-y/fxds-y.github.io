@@ -5,34 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ikky Rmx</title>
   <style>
-    /* VARIABEL TEMA WARNA (DEFAULT: PINK & BIRU) */
+    /* VARIABEL TEMA WARNA (LOCK: ELECTRIC BLUE) */
     :root {
-      --accent-buy: #e6005c;
-      --accent-play: #2b5cff;
-      --accent-progress: #e6005c;
-      --accent-glow: rgba(255, 255, 255, 0.12);
-    }
-
-    /* PENGATURAN TEMA LAINNYA */
-    body.theme-blue {
       --accent-buy: #0072ff;
       --accent-play: #00c6ff;
       --accent-progress: #00c6ff;
       --accent-glow: rgba(0, 198, 255, 0.2);
-    }
-
-    body.theme-green {
-      --accent-buy: #00b09b;
-      --accent-play: #96c93d;
-      --accent-progress: #00b09b;
-      --accent-glow: rgba(0, 176, 155, 0.2);
-    }
-
-    body.theme-gold {
-      --accent-buy: #f2994a;
-      --accent-play: #f2c94c;
-      --accent-progress: #f2994a;
-      --accent-glow: rgba(242, 201, 76, 0.2);
     }
 
     /* RESET & DASAR */
@@ -173,7 +151,7 @@
     /* HALAMAN */
     .page {
       display: none;
-      padding-top: 90px;
+      padding-top: 86px;
       padding-bottom: 90px;
     }
 
@@ -207,36 +185,6 @@
       margin-bottom: 20px;
     }
 
-    /* TOMBOL PILIHAN TEMA (GRID KECIL) */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .theme-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .theme-btn.active-theme {
-      border-color: var(--accent-buy);
-      background: var(--accent-glow);
-    }
-
     /* TOMBOL DASHBOARD */
     .dash-btn {
       display: block;
@@ -264,77 +212,85 @@
 
     /* CONTAINER PRODUK */
     .container {
-      width: 90%;
+      width: 92%;
       max-width: 900px;
       margin: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
     }
 
-    /* CARD PRODUK (DIUBAH JADI GLASSMORPHISM) */
+    /* CARD PRODUK (RINGKAS & GLASSMORPHISM) */
     .card {
       background: rgba(18, 18, 18, 0.85);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
+      border-radius: 16px;
       overflow: hidden;
-      transition: 0.3s;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      transition: 0.25s;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.3);
-      box-shadow: 0 8px 25px var(--accent-glow);
+      box-shadow: 0 8px 22px var(--accent-glow);
     }
 
     .card img {
-      width: 80%;
-      margin: 25px auto 5px;
+      width: 78%;
+      margin: 14px auto 4px;
       display: block;
       aspect-ratio: 1/1;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 10px;
     }
 
     .info {
-      padding: 15px;
+      padding: 10px 12px 12px;
     }
 
     .info h2 {
-      font-size: 16px;
-      margin-bottom: 6px;
+      font-size: 13.5px;
+      line-height: 1.3;
+      margin-bottom: 4px;
       color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .price {
-      font-size: 18px;
+      font-size: 14.5px;
       color: #00ff88;
-      margin: 6px 0;
+      margin: 4px 0;
       font-weight: bold;
     }
 
     .stats {
       color: #bbb;
-      font-size: 12px;
-      margin-bottom: 12px;
+      font-size: 11px;
+      margin-bottom: 8px;
     }
 
     .btn-group {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 6px;
     }
 
     button {
-      padding: 10px;
+      padding: 8px 6px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: bold;
       transition: 0.2s;
     }
@@ -342,13 +298,13 @@
     .play {
       background: var(--accent-play);
       color: white;
-      width: 48%;
+      width: 49%;
     }
 
     .buy {
       background: var(--accent-buy);
       color: white;
-      width: 48%;
+      width: 49%;
     }
 
     button:hover {
@@ -357,13 +313,13 @@
 
     /* PROGRESS BAR AUDIO */
     .progress-box {
-      width: 80%;
-      margin: 5px auto 0;
+      width: 78%;
+      margin: 4px auto 0;
     }
 
     .progress-bar {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: #333;
       border-radius: 10px;
       overflow: hidden;
@@ -380,9 +336,44 @@
     .time {
       display: flex;
       justify-content: space-between;
-      margin-top: 4px;
-      font-size: 11px;
+      margin-top: 3px;
+      font-size: 10px;
       color: #aaa;
+    }
+
+    /* PENYESUAIAN KHUSUS LAYAR HP (2 KOLOM RAPI) */
+    @media (max-width: 600px) {
+      .container {
+        width: 94%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .card img {
+        width: 82%;
+        margin: 12px auto 4px;
+      }
+
+      .progress-box {
+        width: 82%;
+      }
+
+      .info {
+        padding: 8px 10px 10px;
+      }
+
+      .info h2 {
+        font-size: 12.5px;
+      }
+
+      .price {
+        font-size: 13.5px;
+      }
+
+      button {
+        padding: 7px 4px;
+        font-size: 11px;
+      }
     }
 
     /* MENU NAVIGASI BAWAH */
@@ -528,17 +519,6 @@
         Juga untuk mengapresiasi saya untuk membuat FLM yang lebih baik kedepanya, Thank u buat buyer terhormat :)
       </p>
     </div>
-
-    <!-- KOTAK PENGATURAN TEMA -->
-    <div class="dashboard-card">
-      <h2 style="font-size: 15px; margin-bottom: 8px;">🎨 Pilih Tema </h2>
-      <div class="theme-grid">
-        <button class="theme-btn active-theme" onclick="setTheme('default', event)">🔥 Default Red</button>
-        <button class="theme-btn" onclick="setTheme('blue', event)">⚡ Electric Blue</button>
-        <button class="theme-btn" onclick="setTheme('green', event)">🌿 Emerald Green</button>
-        <button class="theme-btn" onclick="setTheme('gold', event)">👑 Royal Gold</button>
-      </div>
-    </div>
   </div>
 
   <!-- HALAMAN PRODUK -->
@@ -598,7 +578,7 @@
       setTimeout(() => {
         toast.classList.remove("show");
         window.open(url, "_blank");
-      }, 500); // 500ms = 0.5 detik
+      }, 500);
     }
 
     // Fungsi untuk merender produk ke dalam HTML
@@ -709,37 +689,6 @@
       applySearchFilter();
     });
 
-    // Fungsi Ganti Tema
-    function setTheme(themeName, event) {
-      document.body.className = "";
-      if (themeName !== 'default') {
-        document.body.classList.add('theme-' + themeName);
-      }
-
-      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active-theme'));
-      if (event && event.target) {
-        event.target.classList.add('active-theme');
-      }
-
-      localStorage.setItem('selectedTheme', themeName);
-    }
-
-    // Muat tema tersimpan
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('selectedTheme');
-      if (savedTheme) {
-        if (savedTheme !== 'default') {
-          document.body.classList.add('theme-' + savedTheme);
-        }
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-          btn.classList.remove('active-theme');
-          if (btn.textContent.toLowerCase().includes(savedTheme) || (savedTheme === 'default' && btn.textContent.includes('Default'))) {
-            btn.classList.add('active-theme');
-          }
-        });
-      }
-    });
-
     // LOGIKA PENCARIAN (SEARCH)
     const searchInput = document.getElementById("searchInput");
     function applySearchFilter() {
@@ -752,7 +701,7 @@
       Array.from(cards).forEach((card) => {
         const title = card.getAttribute("data-title");
         if (title.includes(filter)) {
-          card.style.display = "block";
+          card.style.display = "flex";
         } else {
           card.style.display = "none";
         }
